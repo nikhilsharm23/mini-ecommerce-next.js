@@ -7,21 +7,18 @@ import { products } from "@/data/products";
 import Header from "./Header";
 import FilterPanel from "./FilterPanel";
 import ProductGrid from "./ProductGrid";
+import { readMaxPrice, updateFilterUrl } from "@/lib/filter-url";
 
 function Catalog() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const category = (params.get("category") || "all").toLowerCase();
-  const price = Number((params.get("price") || "0-1000").split("-").at(-1)) || 1000;
+  const price = readMaxPrice(params.get("price"));
   const [query, setQuery] = useState(params.get("q") || "");
   useEffect(() => setQuery(params.get("q") || ""), [params]);
   const update = (key: string, value: string) => {
-    const next = new URLSearchParams(params.toString());
-    if (!value || (key === "category" && value === "all")) next.delete(key);
-    else next.set(key, value);
-    const search = next.toString();
-    router.replace(search ? `${pathname}?${search}` : pathname, { scroll: false });
+    router.replace(updateFilterUrl(new URLSearchParams(params.toString()), pathname, key, value), { scroll: false });
   };
   const visible = useMemo(() => products.filter((product) =>
     (category === "all" || product.category.toLowerCase() === category) && product.price <= price && product.title.toLowerCase().includes(query.trim().toLowerCase())), [category, price, query]);
