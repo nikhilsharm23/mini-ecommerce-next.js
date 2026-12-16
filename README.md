@@ -2,6 +2,14 @@
 
 A responsive product discovery storefront built for the Whatbytes Frontend Assignment. Browse a small curated collection, filter and search the catalog, open product details, and manage a locally persisted shopping bag.
 
+## Live Demo
+
+https://whatbytes-assignment-opal.vercel.app/
+
+## GitHub Repository
+
+https://github.com/nikhilsharm23/mini-ecommerce-next.js
+
 ## Features
 
 - Responsive product catalog with a featured Smartphone card
@@ -41,10 +49,6 @@ data/products.ts      Typed mock product catalog
 lib/filter-url.ts     URL query serialization helpers
 store/cart.ts         Persisted Zustand cart store
 ```
-
-## Live Demo
-
-[Add your Vercel URL here]
 
 ## Deploy to Vercel
 
