@@ -1,13 +1,13 @@
 "use client";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpRight, SearchX } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { products } from "@/data/products";
 import Header from "./Header";
 import FilterPanel from "./FilterPanel";
 import ProductGrid from "./ProductGrid";
 import { readMaxPrice, updateFilterUrl } from "@/lib/filter-url";
+import EmptyState from "./EmptyState";
 
 function Catalog() {
   const params = useSearchParams();
@@ -22,7 +22,8 @@ function Catalog() {
   };
   const visible = useMemo(() => products.filter((product) =>
     (category === "all" || product.category.toLowerCase() === category) && product.price <= price && product.title.toLowerCase().includes(query.trim().toLowerCase())), [category, price, query]);
-  return <><Header query={query} onSearch={(value) => { setQuery(value); update("q", value); }} /><main className="page-shell"><div className="page-intro"><div><span className="eyebrow">THE EVERYDAY EDIT</span><h1>Product Listing</h1><p>Good things for the way you live, work, and unwind.</p></div><span className="result-count">{visible.length} items <ArrowUpRight size={15} /></span></div><div className="catalog-layout"><FilterPanel category={category} price={price} onCategory={(value) => update("category", value)} onPrice={(value) => update("price", `0-${value}`)} onReset={() => { setQuery(""); router.replace(pathname, { scroll: false }); }} /><section className="listing-content" aria-label="Products">{visible.length ? <ProductGrid products={visible} /> : <div className="empty-state"><span className="empty-icon"><SearchX size={25} /></span><h2>No products found</h2><p>Try another search or clear a filter to see more of the collection.</p><button className="button button-primary" onClick={() => { setQuery(""); router.replace(pathname, { scroll: false }); }}>Clear filters</button></div>}</section></div></main></>;
+  const reset = () => { setQuery(""); router.replace(pathname, { scroll: false }); };
+  return <><Header query={query} onSearch={(value) => { setQuery(value); update("q", value); }} /><main className="page-shell"><div className="page-intro"><div><span className="eyebrow">THE EVERYDAY EDIT</span><h1>Product Listing</h1><p>Good things for the way you live, work, and unwind.</p></div><span className="result-count">{visible.length} items <ArrowUpRight size={15} /></span></div><div className="catalog-layout"><FilterPanel category={category} price={price} onCategory={(value) => update("category", value)} onPrice={(value) => update("price", `0-${value}`)} onReset={reset} /><section className="listing-content" aria-label="Products">{visible.length ? <ProductGrid products={visible} /> : <EmptyState onReset={reset} />}</section></div></main></>;
 }
 
 export default function ListingPage() {
